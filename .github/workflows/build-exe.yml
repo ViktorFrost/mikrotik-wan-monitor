@@ -1,0 +1,62 @@
+name: Build Windows EXE on Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: "pip"
+
+      - name: Install dependencies and PyInstaller
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          if (Test-Path -LiteralPath "requirements.txt") {
+            python -m pip install -r requirements.txt
+          } else {
+            python -m pip install routeros-api pystray Pillow keyboard
+          }
+          python -m pip install pyinstaller
+
+      - name: Build single-file EXE without console
+        shell: pwsh
+        run: |
+          python -m PyInstaller `
+            --onefile `
+            --noconsole `
+            --name mikrotik_widget `
+            --clean `
+            --collect-all pystray `
+            --hidden-import PIL._tkinter_finder `
+            --hidden-import keyboard `
+            mikrotik_widget.py
+
+      - name: Verify EXE output
+        shell: pwsh
+        run: |
+          $exePath = "dist\mikrotik_widget.exe"
+          if (-not (Test-Path -LiteralPath $exePath)) {
+            throw "EXE file was not created at $exePath"
+          }
+          Get-Item $exePath | Select-Object Name, Length, LastWriteTime
+
+      - name: Upload EXE to GitHub Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/mikrotik_widget.exe
