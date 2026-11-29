@@ -1,4 +1,5 @@
 ﻿# MikroTik WAN Monitor
+![MikroTik WAN Monitor](assets/social-preview.png)
 **Switch language / Переключить язык:** **[🇷🇺 Русский](#ru-doc)** · **[🇬🇧 English](#en-doc)**
 
 ---
