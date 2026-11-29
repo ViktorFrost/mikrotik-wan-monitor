@@ -1,0 +1,18 @@
+{
+  "host": "192.168.88.1",
+  "port": 8728,
+  "username": "monitor",
+  "password": "change_me",
+  "use_ssl": false,
+  "interfaces": ["lte1", "lte2"],
+  "show_total": true,
+  "use_router_daily": true,
+  "hotkey": "ctrl+alt+m",
+  "ping_host": "1.1.1.1",
+  "ping_interval": 2.0,
+  "interval": 1.0,
+  "alpha": 0.90,
+  "history_len": 60,
+  "graph_width": 230,
+  "graph_height": 54
+}
